@@ -1,0 +1,21 @@
+{
+  "name": "毕业旅行城市抽取",
+  "short_name": "城市抽取",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8f6ff",
+  "theme_color": "#8EC5FF",
+  "description": "输入想去的毕业旅行城市，随机抽取目的地。",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

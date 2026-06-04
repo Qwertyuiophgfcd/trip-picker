@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8EC5FF" />
+  <title>毕业旅行城市抽取</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root{
+      --bg1:#e8f6ff;
+      --bg2:#fff7e8;
+      --card:rgba(255,255,255,.82);
+      --text:#203040;
+      --muted:#6b7b8a;
+      --main:#4a9dff;
+      --main2:#72ddc3;
+      --danger:#ff7b7b;
+      --shadow:0 18px 55px rgba(67,119,168,.20);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(114,221,195,.45), transparent 24%),
+        radial-gradient(circle at 86% 6%, rgba(255,212,126,.55), transparent 24%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      padding:18px 14px 34px;
+    }
+    .app{
+      width:min(520px,100%);
+      margin:0 auto;
+    }
+    .hero{
+      padding:18px 6px 12px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      box-shadow:0 8px 22px rgba(60,110,160,.12);
+      color:#4a728f;
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 8px;
+      font-size:31px;
+      letter-spacing:.5px;
+      line-height:1.15;
+    }
+    .sub{
+      margin:0 auto;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      max-width:330px;
+    }
+    .card{
+      background:var(--card);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      margin-top:14px;
+    }
+    textarea{
+      width:100%;
+      min-height:112px;
+      resize:vertical;
+      border:1px solid rgba(102,139,170,.22);
+      border-radius:18px;
+      padding:14px;
+      font-size:16px;
+      line-height:1.55;
+      outline:none;
+      background:rgba(255,255,255,.78);
+      color:var(--text);
+    }
+    textarea:focus{
+      border-color:rgba(74,157,255,.72);
+      box-shadow:0 0 0 4px rgba(74,157,255,.10);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:0;
+      border-radius:16px;
+      padding:12px 14px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      color:#fff;
+      background:linear-gradient(135deg,var(--main),#77b9ff);
+      box-shadow:0 10px 20px rgba(74,157,255,.20);
+      transition:transform .14s ease, opacity .14s ease;
+      flex:1;
+      min-width:118px;
+    }
+    button:active{transform:scale(.98)}
+    button.secondary{
+      color:#31516b;
+      background:rgba(255,255,255,.72);
+      box-shadow:0 10px 18px rgba(66,99,130,.10);
+      border:1px solid rgba(97,130,160,.15);
+    }
+    button.danger{
+      background:linear-gradient(135deg,var(--danger),#ffb38f);
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+      max-height:132px;
+      overflow:auto;
+      padding:2px;
+    }
+    .chip{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(88,130,166,.14);
+      color:#36546b;
+      font-size:14px;
+      box-shadow:0 6px 14px rgba(72,112,150,.08);
+    }
+    .chip span:last-child{
+      color:#9aa8b4;
+      font-weight:800;
+      cursor:pointer;
+      padding-left:2px;
+    }
+    .screen{
+      position:relative;
+      margin-top:15px;
+      height:180px;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,.92), transparent 36%),
+        linear-gradient(135deg,#dff3ff,#ffffff 48%,#fff1d8);
+      border:1px solid rgba(255,255,255,.88);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .result{
+      width:88%;
+      text-align:center;
+      font-size:38px;
+      font-weight:900;
+      letter-spacing:1px;
+      color:#1e4768;
+      text-shadow:0 4px 18px rgba(74,157,255,.25);
+      transform:translateY(0);
+      word-break:break-all;
+    }
+    .result.small{font-size:25px}
+    .decor{
+      position:absolute;
+      width:76px;height:76px;
+      border-radius:50%;
+      background:rgba(114,221,195,.26);
+      right:-18px;top:-20px;
+    }
+    .decor.two{
+      width:92px;height:92px;
+      background:rgba(255,209,112,.25);
+      left:-26px;bottom:-32px;
+    }
+    .tips{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      text-align:center;
+    }
+    .history-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+      color:#36546b;
+      font-weight:800;
+    }
+    .history{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .history .chip{
+      background:rgba(255,255,255,.58);
+    }
+    .empty{
+      color:var(--muted);
+      font-size:14px;
+      padding:8px 2px 2px;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:26px;
+      transform:translateX(-50%) translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      background:rgba(28,46,62,.88);
+      color:#fff;
+      border-radius:999px;
+      padding:10px 15px;
+      font-size:14px;
+      transition:.22s ease;
+      max-width:86vw;
+      text-align:center;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+    @keyframes pop{
+      0%{transform:scale(.86);opacity:.45}
+      72%{transform:scale(1.08);opacity:1}
+      100%{transform:scale(1);opacity:1}
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-6px)}
+      40%{transform:translateX(6px)}
+      60%{transform:translateX(-4px)}
+      80%{transform:translateX(4px)}
+    }
+    .pop{animation:pop .38s ease}
+    .shake{animation:shake .35s ease}
+    .footer{
+      text-align:center;
+      color:rgba(80,103,124,.65);
+      font-size:12px;
+      padding:18px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="badge">🎓 毕业旅行选择困难救星</div>
+      <h1>今天去哪个城市玩？</h1>
+      <p class="sub">把想去的城市输进去，点击抽取，让缘分替你做决定。</p>
+    </section>
+
+    <section class="card">
+      <textarea id="cityInput" placeholder="输入想去的城市，换行或逗号分隔&#10;例如：杭州、南京、重庆、长沙、青岛、厦门"></textarea>
+      <div class="row">
+        <button id="saveBtn">保存城市</button>
+        <button id="sampleBtn" class="secondary">来点灵感</button>
+      </div>
+      <div class="chips" id="cityChips"></div>
+    </section>
+
+    <section class="card">
+      <div class="screen" id="screen">
+        <div class="decor"></div>
+        <div class="decor two"></div>
+        <div class="result" id="result">先输入城市</div>
+      </div>
+      <div class="row">
+        <button id="drawBtn">开始抽取 ✨</button>
+        <button id="noRepeatBtn" class="secondary">不重复：开</button>
+      </div>
+      <div class="tips" id="tips">已开启“不重复抽取”，抽完一轮后会自动重新开始。</div>
+    </section>
+
+    <section class="card">
+      <div class="history-title">
+        <span>抽取记录</span>
+        <button id="clearHistoryBtn" class="secondary" style="flex:0;min-width:auto;padding:8px 12px;font-size:13px;">清空</button>
+      </div>
+      <div class="history" id="history"></div>
+    </section>
+
+    <div class="footer">可在手机浏览器中添加到主屏幕，当成 App 使用。</div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const input = document.getElementById('cityInput');
+  const saveBtn = document.getElementById('saveBtn');
+  const sampleBtn = document.getElementById('sampleBtn');
+  const drawBtn = document.getElementById('drawBtn');
+  const noRepeatBtn = document.getElementById('noRepeatBtn');
+  const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+  const chips = document.getElementById('cityChips');
+  const result = document.getElementById('result');
+  const screen = document.getElementById('screen');
+  const historyEl = document.getElementById('history');
+  const tips = document.getElementById('tips');
+  const toast = document.getElementById('toast');
+
+  let cities = JSON.parse(localStorage.getItem('trip_cities') || '[]');
+  let history = JSON.parse(localStorage.getItem('trip_history') || '[]');
+  let noRepeat = JSON.parse(localStorage.getItem('trip_no_repeat') || 'true');
+  let drawing = false;
+
+  const samples = ['杭州','南京','苏州','厦门','青岛','重庆','成都','长沙','西安','大理','丽江','泉州','福州','广州','深圳','武汉','北京','上海','桂林','三亚'];
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 1700);
+  }
+
+  function parseCities(text){
+    return [...new Set(text
+      .split(/[\n,，、;；\s]+/)
+      .map(s => s.trim())
+      .filter(Boolean)
+    )];
+  }
+
+  function saveAll(){
+    localStorage.setItem('trip_cities', JSON.stringify(cities));
+    localStorage.setItem('trip_history', JSON.stringify(history));
+    localStorage.setItem('trip_no_repeat', JSON.stringify(noRepeat));
+  }
+
+  function render(){
+    input.value = cities.join('\n');
+    chips.innerHTML = '';
+    if(cities.length === 0){
+      chips.innerHTML = '<div class="empty">还没有城市，先输入几个想去的地方吧。</div>';
+    } else {
+      cities.forEach((city, idx)=>{
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.innerHTML = `<span>${escapeHtml(city)}</span><span title="删除">×</span>`;
+        chip.querySelector('span:last-child').onclick = () => {
+          cities.splice(idx, 1);
+          history = history.filter(h => h !== city);
+          saveAll();
+          render();
+          if(cities.length === 0) result.textContent = '先输入城市';
+        };
+        chips.appendChild(chip);
+      });
+    }
+
+    historyEl.innerHTML = '';
+    if(history.length === 0){
+      historyEl.innerHTML = '<div class="empty">暂无记录，抽一次就会出现在这里。</div>';
+    } else {
+      history.slice().reverse().forEach(city=>{
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.textContent = city;
+        historyEl.appendChild(chip);
+      });
+    }
+
+    noRepeatBtn.textContent = `不重复：${noRepeat ? '开' : '关'}`;
+    tips.textContent = noRepeat
+      ? '已开启“不重复抽取”，抽完一轮后会自动重新开始。'
+      : '已关闭“不重复抽取”，每次都从全部城市里随机。';
+
+    result.classList.toggle('small', result.textContent.length >= 6);
+  }
+
+  function escapeHtml(str){
+    return str.replace(/[&<>"']/g, m => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[m]));
+  }
+
+  function saveCitiesFromInput(){
+    cities = parseCities(input.value);
+    if(cities.length === 0){
+      showToast('至少输入一个城市哦');
+      screen.classList.remove('shake'); void screen.offsetWidth; screen.classList.add('shake');
+      return;
+    }
+    saveAll();
+    render();
+    showToast(`已保存 ${cities.length} 个城市`);
+    if(result.textContent === '先输入城市') result.textContent = '准备好了';
+  }
+
+  function drawCity(){
+    if(drawing) return;
+    saveCitiesFromInput();
+    if(cities.length === 0) return;
+
+    drawing = true;
+    drawBtn.textContent = '抽取中...';
+
+    let pool = cities.slice();
+    if(noRepeat){
+      const used = new Set(history.filter(h => cities.includes(h)));
+      const rest = cities.filter(c => !used.has(c));
+      pool = rest.length ? rest : cities.slice();
+      if(!rest.length && history.length) {
+        history = [];
+        showToast('上一轮已抽完，自动开启新一轮');
+      }
+    }
+
+    const finalCity = pool[Math.floor(Math.random() * pool.length)];
+    let count = 0;
+    const total = 28 + Math.floor(Math.random() * 10);
+    const timer = setInterval(()=>{
+      const randomCity = cities[Math.floor(Math.random() * cities.length)];
+      result.textContent = randomCity;
+      result.classList.toggle('small', randomCity.length >= 6);
+      count++;
+      if(count >= total){
+        clearInterval(timer);
+        result.textContent = finalCity;
+        result.classList.toggle('small', finalCity.length >= 6);
+        result.classList.remove('pop'); void result.offsetWidth; result.classList.add('pop');
+        history.push(finalCity);
+        saveAll();
+        render();
+        drawBtn.textContent = '再抽一次 ✨';
+        drawing = false;
+      }
+    }, 70);
+  }
+
+  saveBtn.onclick = saveCitiesFromInput;
+  sampleBtn.onclick = () => {
+    const current = parseCities(input.value);
+    cities = [...new Set([...current, ...samples])];
+    saveAll();
+    render();
+    showToast('已加入一组热门毕业旅行城市');
+  };
+  drawBtn.onclick = drawCity;
+  noRepeatBtn.onclick = () => {
+    noRepeat = !noRepeat;
+    saveAll();
+    render();
+  };
+  clearHistoryBtn.onclick = () => {
+    history = [];
+    saveAll();
+    render();
+    showToast('记录已清空');
+  };
+
+  input.addEventListener('input', () => {
+    cities = parseCities(input.value);
+    saveAll();
+    render();
+  });
+
+  if(cities.length === 0){
+    cities = ['杭州','南京','重庆','长沙','青岛','厦门'];
+    saveAll();
+  }
+  result.textContent = cities.length ? '准备好了' : '先输入城市';
+  render();
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    });
+  }
+})();
+</script>
+</body>
+</html>
